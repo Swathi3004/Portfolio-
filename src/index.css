@@ -2,14 +2,150 @@
 @tailwind components;
 @tailwind utilities;
 
-body{
-  margin:0;
-  padding:0;
-  background:#0f172a;
-  color:white;
-  font-family:sans-serif;
+:root {
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #070b17;
+  color-scheme: dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 html {
   scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% -20%, rgba(45, 212, 191, 0.13), transparent 44%),
+    linear-gradient(rgba(148, 163, 184, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.025) 1px, transparent 1px),
+    #070b17;
+  background-size: auto, 48px 48px, 48px 48px, auto;
+  background-attachment: fixed;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.site-shell {
+  isolation: isolate;
+  position: relative;
+}
+
+.ambient-orb {
+  border-radius: 9999px;
+  filter: blur(100px);
+  height: 22rem;
+  opacity: 0.15;
+  pointer-events: none;
+  position: fixed;
+  width: 22rem;
+  z-index: -1;
+}
+
+.ambient-orb--teal {
+  animation: orb-drift 18s ease-in-out infinite alternate;
+  background: #2dd4bf;
+  left: -10rem;
+  top: 16%;
+}
+
+.ambient-orb--violet {
+  animation: orb-drift 22s ease-in-out -5s infinite alternate-reverse;
+  background: #8b5cf6;
+  right: -12rem;
+  top: 48%;
+}
+
+.hero-copy {
+  animation: fade-up 700ms both;
+}
+
+.hero-card {
+  animation: fade-up 850ms 120ms both, card-float 7s 1s ease-in-out infinite;
+}
+
+.animated-card {
+  animation: fade-up 650ms calc(100ms + var(--card-index, 0) * 90ms) both;
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.035), transparent 55%);
+  box-shadow: 0 16px 40px rgba(2, 6, 23, 0.14);
+  transition:
+    transform 240ms ease,
+    border-color 240ms ease,
+    background-color 240ms ease,
+    box-shadow 240ms ease;
+}
+
+.animated-card:hover {
+  border-color: rgba(94, 234, 212, 0.28);
+  box-shadow: 0 20px 46px rgba(2, 6, 23, 0.3), 0 0 28px rgba(45, 212, 191, 0.07);
+  transform: translateY(-5px);
+}
+
+a {
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(110, 231, 183, 0.4);
+  color: white;
+}
+
+@media (max-width: 640px) {
+  html {
+    scroll-padding-top: 5rem;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes card-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes orb-drift {
+  from {
+    transform: translate3d(0, -2rem, 0) scale(0.95);
+  }
+  to {
+    transform: translate3d(3rem, 2rem, 0) scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }
